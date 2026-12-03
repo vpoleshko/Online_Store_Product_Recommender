@@ -104,7 +104,7 @@ Ranker results on 3000 held-out Instacart baskets (a random 30-70% of the basket
 | Model | Precision@5 | NDCG@5 |
 |---|---|---|
 | Popular products | 0.060 | 0.122 |
-| Co-purchase KNN | 0.070 | 0.135 |
+| Co-purchase KNN | 0.069 | 0.135 |
 | Embedding similarity | 0.004 | 0.007 |
 | KNN + embeddings (rank fusion) | 0.068 | 0.126 |
 | **Hybrid + LightGBM ranker** | **0.081** | **0.166** |
