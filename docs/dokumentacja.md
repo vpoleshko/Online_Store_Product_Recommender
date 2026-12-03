@@ -19,7 +19,7 @@ Punkt odniesienia: najpopularniejsze produkty (ten sam ranking dla każdego kosz
 | Pytanie | Odpowiedź | Dowód |
 |---|---|---|
 | A1. Wynik obok punktu odniesienia | **TAK** | Precision@5: nasz system **0,0813**, punkt odniesienia (popularne produkty) **0,0603**, te same 3000 koszyków testowych. Dodatkowo NDCG@5: 0,166 i 0,122. Policzone w `scripts/train_ranker.py` (funkcja `metrics`), zapisane w `models/ranker_metrics.json`, przeliczone ponownie w `docs/pomiary/uczciwosc_wynik.json` (`test/hybrid`, `test/popular`) |
-| A2. Weryfikacja od zera (nowy Colab, kroki z README) | **NIE WIEMY** | Nie sklonowaliśmy repozytorium do nowego Colaba. README wymaga Dockera, PostgreSQL z pgvector, pobrania ok. 1 GB danych i ok. 10 minut liczenia embeddingów na CPU, czego Colab nie obsługuje bez przeróbek. Sprawdziliśmy tylko lokalnie (WSL + Docker): `docs/pomiary/uczciwosc.py` odtworzył zapisany wynik testowy co do cyfry (`reproduces_saved_test_precision@5`: 0,08127 i 0,08127) |
+| A2. Weryfikacja od zera (nowy Colab, kroki z README) | **NIE** | Kroków README nie da się wykonać w Colabie bez przeróbek, więc nie próbowaliśmy: README wymaga Dockera i PostgreSQL z rozszerzeniem pgvector, których Colab nie uruchamia, oraz pobrania ok. 1 GB danych i ok. 10 minut liczenia embeddingów na CPU. Nie wiemy, czy po przeróbkach (np. instalacja PostgreSQL bez Dockera) wszystko by przeszło. Sprawdziliśmy tylko lokalnie (WSL + Docker): `docs/pomiary/uczciwosc.py` odtworzył zapisany wynik testowy co do cyfry (`reproduces_saved_test_precision@5`: 0,08127 i 0,08127) |
 | A3. Test użyty raz | **TAK dla rankera, NIE dla dwóch dodatków** | Hiperparametry rankera są stałe w kodzie (`train_ranker.py`, linie 138–148), liczbę drzew wybrał early stopping na zbiorze walidacyjnym (linie 149–153, najlepsza iteracja 67), zbiór testowy użyto raz do tabeli końcowej (linie 156–166). **NIE:** waga RRF 0,3 w punkcie odniesienia „KNN + embeddingi” została ustawiona ręcznie, a reguły różnorodności w wyświetlanej liście (maks. 3 produkty z alejki, pominięcie niemal duplikatów) sprawdzaliśmy na osobnej próbce 1500 koszyków (ziarno 777), losowanej z tej samej puli, więc pojedyncze koszyki mogły się powtórzyć. Żaden z tych dwóch elementów nie wchodzi do liczby 0,081 |
 | A4. Brak wycieku danych | **TAK** | (1) Wspólne zamówienia train/val/test: **0**, wspólni użytkownicy: **0**, identyczne koszyki: **0** (`uczciwosc_wynik.json`, sekcja `leakage`). Wszystkie 17 000 zamówień ma `eval_set = train`, a KNN uczy się wyłącznie na zamówieniach `prior`. (2) `.fit(`: KNN `ItemKNN().fit(train_csv, history_users=[])` (`train_ranker.py:111`) tylko na zamówieniach `prior`; ranker `LGBMRanker.fit(...)` (`train_ranker.py:149`) tylko na zbiorze uczącym, walidacja jako `eval_set`; nie ma skalowania ani słownika; embeddingi (bge-small) są gotowe, bez dostrajania; popularność liczona z `train.csv` (`prior`) |
 | A5. Błąd uczący a testowy | **brak zapamiętywania** | Precision@5 na koszykach uczących **0,0849**, na testowych **0,0813** (NDCG@5: 0,180 i 0,166). Różnica 0,004. Punkt odniesienia: 0,0585 i 0,0603. Koszyki uczące: pierwsze 3000 z 12 000, te same koszyki i te same „koszyki klienta” co w uczeniu |
@@ -42,7 +42,7 @@ Wynik policzono dla jednego ziarna podziału (42), więc zmienności między zia
 Nasz wynik jest uczciwy, bo koszyki testowe nie mają wspólnych zamówień, użytkowników ani identycznych koszyków
 z danymi uczącymi, KNN uczył się tylko na wcześniejszych zamówieniach, parametry rankera wybraliśmy na zbiorze
 walidacyjnym, a wynik testowy (0,081) jest bliski uczącemu (0,085) i przewyższa punkt odniesienia z przedziałem ufności 0,017–0,025.
-Nie wiemy tego na pewno w dwóch punktach: nie powtórzyliśmy całej procedury w czystym środowisku (A2) i policzyliśmy tylko jedno ziarno podziału.
+Nie wiemy tego na pewno w dwóch punktach: nie powtórzyliśmy całej procedury w czystym środowisku, bo Colab nie obsłuży wymaganego Dockera i PostgreSQL (A2), i policzyliśmy tylko jedno ziarno podziału.
 
 ## 6. Wymagania niefunkcjonalne
 
@@ -58,7 +58,7 @@ Start serwera trwa ok. minuty (KNN uczy się przy starcie; orientacyjnie, nie mi
 
 Każde „NIE” i „NIE WIEMY” z zadania A oraz ograniczenia systemu:
 
-1. **A2, NIE WIEMY:** nie sprawdziliśmy kroków README w nowym środowisku (Colab). `scripts/setup_all.sh` nie był uruchamiany od zera na czystej maszynie.
+1. **A2, NIE:** kroków README nie da się wykonać w Colabie bez przeróbek (wymagany Docker i PostgreSQL z pgvector), więc weryfikacji od zera w Colabie nie wykonano. Nie wiemy, czy po przeróbkach wszystko by przeszło. `scripts/setup_all.sh` nie był uruchamiany od zera na czystej maszynie.
 2. **A3, NIE:** waga RRF 0,3 (punkt odniesienia „KNN + embeddingi”) została ustawiona ręcznie, a reguły różnorodności były sprawdzane na osobnej próbce z tej samej puli koszyków. Nie wpływa to na wynik 0,081.
 3. **Próg z karty tematu, NIE osiągnięty:** Precision@5 = 0,081, a karta wymagała ≥ 10%. Próg był ustalony dla innego zadania i zbioru (Retailrocket).
 4. **`Karta-tematu.md` jest nieaktualna:** opisuje Retailrocket i wstępne wyniki z tamtego zbioru. Aktualny opis jest w `README.md` i w tej dokumentacji.
