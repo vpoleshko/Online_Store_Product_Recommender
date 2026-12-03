@@ -1,0 +1,66 @@
+{
+  "leakage": {
+    "order_overlap": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "user_overlap": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "identical_basket_overlap": {
+      "train&test": 0,
+      "train&val": 0,
+      "val&test": 0
+    },
+    "eval_set_of_split_orders": {
+      "train": 17000
+    }
+  },
+  "metrics": {
+    "train/hybrid": {
+      "baskets": 3000,
+      "precision@5": 0.08486666666666666,
+      "ndcg@5": 0.18024932181348757
+    },
+    "train/popular": {
+      "baskets": 3000,
+      "precision@5": 0.05853333333333333,
+      "ndcg@5": 0.12287959051398331
+    },
+    "train/knn": {
+      "baskets": 3000,
+      "precision@5": 0.0688,
+      "ndcg@5": 0.13685259398283772
+    },
+    "test/hybrid": {
+      "baskets": 3000,
+      "precision@5": 0.08126666666666667,
+      "ndcg@5": 0.16608915407486263
+    },
+    "test/popular": {
+      "baskets": 3000,
+      "precision@5": 0.060333333333333336,
+      "ndcg@5": 0.12171021467044993
+    },
+    "test/knn": {
+      "baskets": 3000,
+      "precision@5": 0.06946666666666666,
+      "ndcg@5": 0.13453817885290936
+    }
+  },
+  "bootstrap_hybrid_minus_popular_precision@5": {
+    "mean_difference": 0.020933333333333335,
+    "ci95": [
+      0.017333333333333333,
+      0.02460166666666666
+    ],
+    "resamples": 2000
+  },
+  "reproduces_saved_test_precision@5": {
+    "saved": 0.08126666666666667,
+    "recomputed": 0.08126666666666667
+  }
+}

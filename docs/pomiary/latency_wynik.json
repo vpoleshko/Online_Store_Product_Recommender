@@ -1,0 +1,14 @@
+﻿{
+  "recommend (ranker + recipes)": {
+    "n": 48,
+    "p50_ms": 46.8,
+    "p95_ms": 77.6,
+    "max_ms": 93.0
+  },
+  "search (embeddings + word match)": {
+    "n": 48,
+    "p50_ms": 29.2,
+    "p95_ms": 48.9,
+    "max_ms": 58.6
+  }
+}
