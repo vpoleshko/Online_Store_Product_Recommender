@@ -74,14 +74,16 @@ Każde „NIE” i „NIE WIEMY” z zadania A oraz ograniczenia systemu:
 
 ## 11. Użycie narzędzi AI
 
-- Narzędzie: Claude Code (Anthropic), używane przez Arsenii Voron.
-- Zakres: hybrydowy ranker (LightGBM) i pipeline przepisów (Food.com), wyszukiwanie hybrydowe, endpoint `POST /api/recommend`
-  i okno rekomendacji w interfejsie, sprzątanie komentarzy w kodzie, README, prezentacja, skrypty pomiarowe w `docs/pomiary/`,
-  niniejsza dokumentacja oraz tłumaczenie `docs/abstract_en.md`.
-- Weryfikacja przez człowieka: pipeline i testy były uruchamiane lokalnie, wszystkie liczby w dokumentacji pochodzą z plików
-  wynikowych skryptów, a nie z opisu modelu językowego. Autor potrafi wskazać w kodzie, skąd bierze się każda liczba ze slajdów.
-- Pozostali członkowie zespołu: do uzupełnienia o własne użycie narzędzi AI.
-- Model bge-small (embeddingi tekstowe) jest gotowym modelem pobranym z Hugging Face, nie był przez nas trenowany.
+Podczas realizacji projektu korzystaliśmy z narzędzi sztucznej inteligencji w następujących obszarach:
+
+- Wyszukiwanie odpowiednich zbiorów danych, które mogliśmy wykorzystać w naszym projekcie.
+- Wsparcie w pisaniu kodu, szczególnie w przypadku bardziej rozbudowanych fragmentów, w celu przyspieszenia pracy.
+- Testowanie kodu oraz wykrywanie potencjalnych błędów.
+- Pomoc w realizacji zadań teoretycznych i zrozumieniu zagadnień związanych z projektem.
+- Poszukiwanie alternatywnych rozwiązań oraz możliwości poprawy jakości i wydajności modelu.
+- Planowanie pracy zespołowej, dzielenie większych zadań na mniejsze oraz ustalanie zakresu obowiązków poszczególnych członków zespołu.
+  
+Sztuczna inteligencja stanowiła dla nas narzędzie wspierające zarówno proces programowania, jak i organizację pracy oraz rozwój naszego projektu.
 
 ## Pomiary: jak je powtórzyć
 
